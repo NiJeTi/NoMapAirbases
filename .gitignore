@@ -480,3 +480,10 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Local props
+Directory.Build.local.props
+
+# Superpowers
+docs/superpowers/
+.superpowers/
