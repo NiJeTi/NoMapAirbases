@@ -13,7 +13,7 @@
 #:property RestoreAdditionalProjectSources=https://api.nuget.org/v3/index.json;https://nuget.bepinex.dev/v3/index.json;https://nuget.samboy.dev/v3/index.json
 
 #:property Product=NoMapAirbases
-#:property Version=1.0.0
+#:property Version=1.0.1
 
 #:package BepInEx.Analyzers@1.*
 #:package BepInEx.Core@5.*
@@ -98,6 +98,10 @@ internal static class MapToolTip_RefreshAirbase
 
     private static readonly FieldInfo ListToolTips = AccessTools.Field(AccessTools.TypeByName("MapToolTip"), "listToolTips");
 
+    private static readonly MethodInfo IsLocalHQ = AccessTools.Method("GameManager:IsLocalHQ");
+
+    private static readonly PropertyInfo CurrentHQ = AccessTools.Property(AccessTools.TypeByName("Airbase"), "CurrentHQ");
+
     private static readonly PropertyInfo Hangars = AccessTools.Property(AccessTools.TypeByName("Airbase"), "hangars");
 
     private static readonly PropertyInfo AirbaseDisabled = AccessTools.Property(AccessTools.TypeByName("Airbase"), "disabled");
@@ -132,6 +136,11 @@ internal static class MapToolTip_RefreshAirbase
     [SuppressMessage("ReSharper", "UnusedMember.Local")]
     private static void Postfix(object __instance, object airbase, MethodBase __originalMethod)
     {
+        if (!(bool)IsLocalHQ.Invoke(null, [CurrentHQ.GetValue(airbase)]))
+        {
+            return;
+        }
+
         var codes = __originalMethod == RefreshAirbaseTooltip ? AirbaseRows : CarrierRows;
         var total = new int[codes.Length];
         var working = new int[codes.Length];
