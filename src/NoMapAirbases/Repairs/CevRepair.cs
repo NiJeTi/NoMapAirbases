@@ -24,6 +24,11 @@ internal static class CevRepair
         building = null!;
         repairRate = 0f;
 
+        if (!GameManager.IsLocalHQ(unit.NetworkHQ))
+        {
+            return false;
+        }
+
         if (unit is not GroundVehicle vehicle || vehicle.GetComponentInChildren<Repairer>() is not { } repairer)
         {
             return false;
