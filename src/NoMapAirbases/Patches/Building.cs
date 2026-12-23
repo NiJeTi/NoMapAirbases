@@ -2,6 +2,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using HarmonyLib;
 using NoMapAirbases.Repairs;
+using NoMapAirbases.Visuals.Crosses;
 
 namespace NoMapAirbases.Patches;
 
@@ -18,7 +19,7 @@ internal static class Building_RpcToggleRepairStatus
     [SuppressMessage("ReSharper", "UnusedMember.Local")]
     private static void Postfix(Building __instance, bool repairInProgress)
     {
-        if (!repairInProgress)
+        if (!repairInProgress || !GameManager.IsLocalHQ(__instance.NetworkHQ))
         {
             return;
         }
@@ -39,6 +40,33 @@ internal static class Building_UnitDisabled
             return;
         }
 
-        RepairTracker.OnRepaired(__instance);
+        RepairTracker.Forget(__instance);
+
+        var map = SceneSingleton<DynamicMap>.i;
+        if (map == null)
+        {
+            return;
+        }
+
+        CrossMarkers.OnRepaired(map, __instance);
+    }
+}
+
+[SuppressMessage("ReSharper", "InconsistentNaming")]
+[HarmonyPatch(typeof(Building), nameof(Building.HQChanged))]
+internal static class Building_HQChanged
+{
+    [SuppressMessage("ReSharper", "UnusedMember.Local")]
+    private static void Postfix(Building __instance)
+    {
+        RepairTracker.Forget(__instance);
+
+        var map = SceneSingleton<DynamicMap>.i;
+        if (map == null)
+        {
+            return;
+        }
+
+        CrossMarkers.OnHqChanged(map, __instance);
     }
 }
