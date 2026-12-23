@@ -38,7 +38,7 @@ internal static class RepairLinks
 
         foreach (var mapIcon in map.mapIcons)
         {
-            if (mapIcon is not UnitMapIcon icon || icon.unit == null || !CevRepair.IsOwnCev(icon.unit))
+            if (mapIcon is not UnitMapIcon icon || icon.unit == null || !CevRepair.IsShownCev(icon.unit))
             {
                 continue;
             }

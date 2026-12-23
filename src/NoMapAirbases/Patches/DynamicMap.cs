@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using HarmonyLib;
+using NoMapAirbases.Mfd;
 using NoMapAirbases.Repairs;
 using NoMapAirbases.Visuals.Crosses;
 using NoMapAirbases.Visuals.Lines;
@@ -38,6 +39,7 @@ internal static class DynamicMap_Update
     {
         RepairLinks.Tick(__instance);
         RepairLines.Draw(__instance);
+        MapScreen.Sync();
     }
 }
 

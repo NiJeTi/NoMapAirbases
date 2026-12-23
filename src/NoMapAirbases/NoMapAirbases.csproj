@@ -41,6 +41,9 @@
         <Reference Include="$(GameRefPath)/UniTask.dll">
             <Private>false</Private>
         </Reference>
+        <Reference Include="$(GameRefPath)/Unity.TextMeshPro.dll">
+            <Private>false</Private>
+        </Reference>
     </ItemGroup>
 
     <Target Name="Deploy" AfterTargets="Build">

@@ -27,7 +27,7 @@ internal static class RepairTracker
 
     private static readonly Dictionary<Building, State> States = new();
 
-    public static IEnumerable<Building> Ticking => States.Keys.Where(IsTicking);
+    public static IEnumerable<Building> Ticking => States.Keys.Where(b => b != null && IsTicking(b));
 
     public static bool IsRepairable(Building building)
     {
