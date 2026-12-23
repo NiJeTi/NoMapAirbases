@@ -19,34 +19,33 @@ internal static class CevRepair
         return unit is GroundVehicle && unit.GetComponentInChildren<Repairer>() != null;
     }
 
-    public static bool TryGetRepair(Unit unit, out Building building, out float repairRate)
+    public static bool IsOwnCev(Unit unit)
     {
-        building = null!;
-        repairRate = 0f;
+        return GameManager.IsLocalHQ(unit.NetworkHQ) && IsCev(unit);
+    }
 
-        if (!GameManager.IsLocalHQ(unit.NetworkHQ))
-        {
-            return false;
-        }
-
-        if (unit is not GroundVehicle vehicle || vehicle.GetComponentInChildren<Repairer>() is not { } repairer)
-        {
-            return false;
-        }
-
-        var unitCommand = vehicle.UnitCommand;
+    public static void RequestOrder(Unit cev)
+    {
+        var unitCommand = ((GroundVehicle)cev).UnitCommand;
         if (!unitCommand.IsServer)
         {
             unitCommand.CmdTryGetCommand().Forget();
         }
+    }
 
-        var command = unitCommand.GetCommandCached();
+    public static bool TryGetTarget(Unit cev, out Building building, out float repairRate)
+    {
+        building = null!;
+        repairRate = 0f;
+
+        var repairer = cev.GetComponentInChildren<Repairer>();
+        var command = ((GroundVehicle)cev).UnitCommand.GetCommandCached();
         if (command.player != null)
         {
             return false;
         }
 
-        var position = unit.GlobalPosition();
+        var position = cev.GlobalPosition();
         var radius = RadiusRef(repairer);
         foreach (var candidate in RepairTracker.Ticking)
         {
@@ -65,7 +64,7 @@ internal static class CevRepair
 
             building = candidate;
             repairRate = RepairRateRef(repairer);
-            
+
             return true;
         }
 

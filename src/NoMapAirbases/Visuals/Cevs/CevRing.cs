@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace NoMapAirbases.Repairs;
+namespace NoMapAirbases.Visuals.Cevs;
 
 internal static class CevRing
 {
@@ -20,7 +20,7 @@ internal static class CevRing
         var transform = icon.iconImage.transform.Find(Name);
         var ring = transform != null ? transform.GetComponent<Image>() : Create(icon);
         ring.color = icon.iconImage.color;
-        ring.enabled = GameManager.IsLocalHQ(icon.unit.NetworkHQ);
+        ring.enabled = Factions.IsShown(icon.unit);
     }
 
     private static Image Create(UnitMapIcon icon)
