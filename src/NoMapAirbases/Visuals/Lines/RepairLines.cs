@@ -18,7 +18,8 @@ internal static class RepairLines
         var thickness = Thickness / map.mapImage.transform.localScale.x;
         var used = 0;
 
-        foreach (var link in RepairLinks.Links)
+        var links = Plugin.Settings.ShowCevs.Value ? RepairLinks.Links : [];
+        foreach (var link in links)
         {
             if (link.Cev == null || !CrossMarkers.IsCross(link.Building) || !map.TryGetIcon(link.Building, out var target))
             {

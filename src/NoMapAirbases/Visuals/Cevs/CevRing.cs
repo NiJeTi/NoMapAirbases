@@ -20,7 +20,7 @@ internal static class CevRing
         var transform = icon.iconImage.transform.Find(Name);
         var ring = transform != null ? transform.GetComponent<Image>() : Create(icon);
         ring.color = icon.iconImage.color;
-        ring.enabled = Factions.IsShown(icon.unit);
+        ring.enabled = Plugin.Settings.ShowCevs.Value && Factions.IsShown(icon.unit);
     }
 
     private static Image Create(UnitMapIcon icon)

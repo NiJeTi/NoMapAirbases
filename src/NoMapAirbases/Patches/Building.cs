@@ -2,6 +2,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using HarmonyLib;
 using NoMapAirbases.Repairs;
+using NoMapAirbases.Visuals;
 using NoMapAirbases.Visuals.Crosses;
 
 namespace NoMapAirbases.Patches;
@@ -19,7 +20,7 @@ internal static class Building_RpcToggleRepairStatus
     [SuppressMessage("ReSharper", "UnusedMember.Local")]
     private static void Postfix(Building __instance, bool repairInProgress)
     {
-        if (!repairInProgress || !GameManager.IsLocalHQ(__instance.NetworkHQ))
+        if (!repairInProgress || !Factions.IsShown(__instance))
         {
             return;
         }

@@ -16,7 +16,8 @@ internal static class CrossMarkers
 
     public static bool IsCandidate(Building building)
     {
-        return building.disabled
+        return Plugin.Settings.ShowBuildings.Value
+            && building.disabled
             && RepairTracker.IsRepairable(building)
             && Factions.IsShown(building)
             && building.definition.mapIconSize > 0f;
@@ -30,6 +31,26 @@ internal static class CrossMarkers
             {
                 Spawn(map, building);
             }
+        }
+    }
+
+    public static void RemoveAll(DynamicMap map)
+    {
+        var crosses = map.mapIcons
+            .OfType<UnitMapIcon>()
+            .Select(icon => icon.unit)
+            .OfType<Building>()
+            .Where(IsCross)
+            .ToList();
+        if (crosses.Count == 0)
+        {
+            return;
+        }
+
+        map.HideTooltip();
+        foreach (var building in crosses)
+        {
+            Remove(map, building);
         }
     }
 
@@ -82,6 +103,11 @@ internal static class CrossMarkers
         map.mapIcons.Add(icon);
         IconLookupRef(map).Add(building, icon);
         CrossIcon.Apply(icon);
+        icon.UpdateIcon(
+            map.mapDisplayFactor,
+            1f / map.mapImage.transform.localScale.x,
+            map.mapImage.transform,
+            DynamicMap.mapMaximized);
     }
 
     private static void Remove(DynamicMap map, Building building)

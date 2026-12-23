@@ -1,5 +1,6 @@
 using Cysharp.Threading.Tasks;
 using HarmonyLib;
+using NoMapAirbases.Visuals;
 using UnityEngine;
 
 namespace NoMapAirbases.Repairs;
@@ -19,9 +20,9 @@ internal static class CevRepair
         return unit is GroundVehicle && unit.GetComponentInChildren<Repairer>() != null;
     }
 
-    public static bool IsOwnCev(Unit unit)
+    public static bool IsShownCev(Unit unit)
     {
-        return GameManager.IsLocalHQ(unit.NetworkHQ) && IsCev(unit);
+        return Factions.IsShown(unit) && IsCev(unit);
     }
 
     public static void RequestOrder(Unit cev)
