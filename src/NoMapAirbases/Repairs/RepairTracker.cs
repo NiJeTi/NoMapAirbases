@@ -47,7 +47,7 @@ internal static class RepairTracker
 
             state = new State
             {
-                LowestHp = building.partLookup.Min(p => p.hitPoints)
+                LowestHp = LowestHp(building)
             };
             States.Add(building, state);
         }
@@ -88,6 +88,12 @@ internal static class RepairTracker
         var phase = state.Recent[state.Recent.Count - cevs + (remaining - 1) % cevs].Time;
 
         return phase + TickInterval * ((remaining - 1) / cevs + 1);
+    }
+
+    private static float LowestHp(Building building)
+    {
+        var lowest = building.partLookup.Min(p => p.hitPoints);
+        return lowest > 0f ? float.NegativeInfinity : lowest;
     }
 
     private static void RemoveDestroyed()
